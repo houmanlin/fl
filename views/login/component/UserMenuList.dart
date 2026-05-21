@@ -5,20 +5,13 @@ class MenuItem {
   final String title;
   final String? count;
 
-  const MenuItem({
-    required this.icon,
-    required this.title,
-    this.count,
-  });
+  const MenuItem({required this.icon, required this.title, this.count});
 }
 
 class UserMenuList extends StatelessWidget {
   final List<MenuItem> items;
 
-  const UserMenuList({
-    super.key,
-    required this.items,
-  });
+  const UserMenuList({super.key, required this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +29,7 @@ class UserMenuList extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        children: _buildMenuItems(),
-      ),
+      child: Column(children: _buildMenuItems()),
     );
   }
 
@@ -54,40 +45,35 @@ class UserMenuList extends StatelessWidget {
   }
 
   Widget _buildMenuItem(MenuItem item) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-      child: Row(
-        children: [
-          Icon(
-            item.icon,
-            color: const Color(0xFF666666),
-            size: 20,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              item.title,
-              style: const TextStyle(
-                color: Color(0xFF333333),
-                fontSize: 15,
+    return GestureDetector(
+      onTap: (){
+        print("123");
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        child: Row(
+          children: [
+            Icon(item.icon, color: const Color(0xFF666666), size: 20),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                item.title,
+                style: const TextStyle(color: Color(0xFF333333), fontSize: 15),
               ),
             ),
-          ),
-          if (item.count != null)
-            Text(
-              item.count!,
-              style: const TextStyle(
-                color: Color(0xFF999999),
-                fontSize: 15,
+            if (item.count != null)
+              Text(
+                item.count!,
+                style: const TextStyle(color: Color(0xFF999999), fontSize: 15),
               ),
+            const SizedBox(width: 8),
+            const Icon(
+              Icons.arrow_forward_ios,
+              color: Color(0xFFCCCCCC),
+              size: 16,
             ),
-          const SizedBox(width: 8),
-          const Icon(
-            Icons.arrow_forward_ios,
-            color: Color(0xFFCCCCCC),
-            size: 16,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
